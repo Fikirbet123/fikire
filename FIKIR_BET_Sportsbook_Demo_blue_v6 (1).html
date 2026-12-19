@@ -1,0 +1,193 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIKIR BET – Sportsbook Layout (Demo)</title>
+<style>
+:root{--bg:#0a111d;--p:#101a2b;--p2:#17253b;--ln:#223452;--g:#3b82f6;--g2:#2563eb;--t:#e9f0f7;--m:#8296ab;--y:#ffc233;--r:#ff5252}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--t);font:14px Inter,"Segoe UI",system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.promo{background:linear-gradient(90deg,#1e3a8a,#3b82f6);padding:7px 16px;font-size:12px;font-weight:600}
+header{display:flex;align-items:center;gap:18px;padding:10px 20px;background:var(--bg);border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:var(--g)}.logo small{color:var(--m);font-size:10px;margin-left:6px;border:1px solid var(--ln);padding:2px 5px;border-radius:5px}
+nav{display:flex;gap:6px}nav a{padding:8px 12px;border-radius:8px;color:var(--m);cursor:pointer}nav a.on,nav a:hover{color:var(--t);background:var(--p2)}
+.sp{flex:1}.bal{background:var(--p);border:1px solid var(--ln);border-radius:10px;padding:6px 12px}.bal b{color:var(--g)}.bal small{color:var(--m);font-size:10px;display:block}
+.btn{background:var(--g);color:#fff;font-weight:700;padding:9px 16px;border-radius:9px}.btn:hover{filter:brightness(1.1)}.btn:disabled{opacity:.4}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr) 300px;min-height:calc(100vh - 90px)}
+aside{background:var(--p);padding:12px 8px}aside h4{font-size:11px;color:var(--m);padding:10px 10px 6px;letter-spacing:.08em}
+aside a{display:flex;gap:10px;padding:9px 10px;border-radius:8px;color:#b4c4d4;cursor:pointer}aside a:hover,aside a.on{background:var(--p2);color:var(--t)}
+main{padding:14px;min-width:0}.slipcol{background:var(--p);padding:14px;border-left:1px solid var(--ln)}
+.tabs{display:flex;gap:18px;font-weight:700;font-size:17px;margin-bottom:12px;overflow:auto}.tabs span{padding-bottom:6px;color:var(--m);cursor:pointer;white-space:nowrap}.tabs .on{color:var(--t);border-bottom:2px solid var(--g)}
+.banner{border-radius:14px;padding:26px;background:radial-gradient(500px 200px at 80% 50%,#2f6fe0,transparent),linear-gradient(135deg,#0c1f3d,#0b1b2a);margin-bottom:12px}
+.banner h2{font-size:26px}.banner h2 em{color:var(--y);font-style:normal}.banner p{color:#bcd;margin:6px 0 12px}
+.chips{display:flex;gap:8px;overflow:auto;margin:10px 0;padding-bottom:4px}.chip{padding:8px 14px;border-radius:20px;background:var(--p2);color:#b4c4d4;white-space:nowrap}.chip.on{background:var(--g);color:#fff;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.tile{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;text-align:center;font-weight:800;cursor:pointer;transition:.15s}.tile:hover{transform:translateY(-3px)}.tile i{display:block;font-size:34px;font-style:normal}
+.live{display:flex;gap:10px;overflow:auto;margin-bottom:14px}.lc{min-width:230px;background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:10px}
+.lc small{color:var(--m)}.lc .tm{color:var(--r);font-weight:700;float:right}.lc b{display:block;margin:6px 0}
+.lg{background:var(--p2);padding:10px 12px;border-radius:10px 10px 0 0;font-weight:700;margin-top:8px}
+.row{display:grid;grid-template-columns:70px minmax(110px,1.3fr) repeat(3,1fr);gap:6px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--ln);background:var(--p)}
+.row .d{color:var(--m);font-size:11px}.odd{background:var(--p2);border-radius:7px;padding:9px 0;text-align:center;font-weight:700;transition:.12s}.odd small{display:block;color:var(--m);font-size:10px;font-weight:400}.odd:hover{background:#22385a}.odd.on{background:var(--g);color:#fff}.odd.on small{color:#fff}
+.slipcol h3{display:flex;justify-content:space-between;margin-bottom:10px}.badge{background:var(--p2);border-radius:10px;padding:1px 8px;color:var(--g)}
+.empty{text-align:center;color:var(--m);padding:40px 6px}.sel{background:var(--p2);border-radius:9px;padding:9px;margin-bottom:8px;font-size:13px}.sel b{color:var(--g);float:right}.sel button{color:var(--m);float:right;margin-left:8px}
+.inp{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:10px;color:var(--t);margin:6px 0}.sum{display:flex;justify-content:space-between;color:var(--m);margin:6px 0}.sum b{color:var(--t)}
+.note{font-size:11px;color:var(--m);margin-top:10px}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#000c;border:1px solid var(--g);padding:10px 18px;border-radius:10px;display:none;z-index:9}
+.view{display:none}.view.on{display:block}.av{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:12px;margin-bottom:14px}
+.cv{background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:8px;position:relative}.cv canvas{width:100%;display:block;border-radius:10px}
+.ctl{background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:12px}.ctl label{font-size:11px;color:var(--m)}
+.hist{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.hist span{background:var(--p2);border-radius:12px;padding:3px 9px;font-size:12px;font-weight:700}.hist .hi{color:var(--y)}.hist .lo{color:#9fb3cc}
+.big{width:100%;padding:13px;font-size:16px}.cash{background:var(--y)!important;color:#241a00!important}
+.sc{font-weight:800;margin:0 6px}.min{color:var(--r);font-weight:700;font-size:12px}
+@media(max-width:1000px){.av{grid-template-columns:1fr}}
+.mo{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:20;padding:14px}.mo.on{display:grid}
+.mb{background:var(--p);border:1px solid var(--ln);border-radius:16px;width:100%;max-width:440px;max-height:90vh;overflow:auto;padding:16px}
+.mb h3{display:flex;justify-content:space-between;margin-bottom:8px}.sim{background:#ffc23318;border:1px solid #ffc23355;color:var(--y);border-radius:9px;padding:8px 10px;font-size:12px;margin-bottom:10px}
+.ct{display:flex;gap:6px;margin-bottom:10px}.ct button{flex:1;padding:9px;border-radius:8px;background:var(--p2);color:var(--m);font-weight:700}.ct .on{background:var(--g);color:#fff}
+.mth{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.mth button{background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:10px;text-align:left}.mth button.on{border-color:var(--g)}.mth small{display:block;color:var(--m);font-size:11px}
+.qa{display:flex;gap:6px;margin:6px 0}.qa button{flex:1;background:var(--p2);border-radius:8px;padding:7px}
+.hx{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-top:1px solid var(--ln)}.st-p{color:var(--y)}.st-c{color:#4ade80}.st-f{color:var(--r)}
+.wcs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.wc{border-radius:14px;padding:12px 14px;border:1px solid;display:flex;gap:12px;align-items:center}.wc i{font-style:normal;font-size:22px;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}
+.wc small{display:block;color:#b4c4d4;font-size:11px}.wc b{font-size:20px;display:block}.wc em{font-style:normal;color:var(--m);font-size:11px}
+.w1{background:#3b82f61a;border-color:#3b82f666}.w1 i{background:#3b82f633}.w1 b{color:var(--y)}
+.w2{background:#14b8a61a;border-color:#14b8a666}.w2 i{background:#14b8a633}.w2 b{color:#2dd4bf}
+.w3{background:#a855f71a;border-color:#a855f766}.w3 i{background:#a855f733}.w3 b{color:#e879f9}
+.qa{flex-wrap:wrap}.qa button{flex:none;padding:8px 16px;border-radius:20px;font-weight:600}
+.kg{display:grid;gap:5px;margin:8px 0}.kc{background:var(--p2);border-radius:8px;padding:9px 0;font-weight:700;font-size:13px;transition:.12s}.kc.on{background:var(--g);color:#fff}.kc.miss{outline:2px solid #3b82f6aa}.kc.hit{background:var(--y);color:#241a00}
+.kp{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--m)}.kp span{background:var(--p2);padding:4px 8px;border-radius:8px}.kp b{color:var(--t)}.tile.sel{outline:3px solid var(--g)}
+@media(max-width:700px){.wcs{grid-template-columns:1fr}}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}aside{display:none}.slipcol{border:0}.row{grid-template-columns:50px 1fr repeat(3,56px);font-size:12px}}
+</style></head><body>
+<div class="promo">DEMO MODE · Simulated fixtures and odds · Virtual credits only, no real money · Fictional teams</div>
+<header><div class="logo">FIKIR BET<small>DEMO</small></div>
+<nav><a class="on">Home</a><a onclick="tab('games')">Games</a><a onclick="t('Demo bonuses only')">Bonuses</a><a onclick="t('Coming soon')">Predictor</a></nav><div class="sp"></div>
+<div class="bal" style="cursor:pointer" onclick="cash('dep')"><small>DEMO CREDITS</small><b id="bal">0</b></div><button class="btn" onclick="cash('dep')">Deposit</button><button class="btn" style="background:var(--p2);color:var(--t)" onclick="cash('wd')">Withdraw</button></header>
+<div class="layout">
+<aside><h4>TOP LEAGUES</h4><div id="lgs"></div><h4>SPORTS</h4><a class="on">⚽ Football</a><a>🏀 Basketball</a><a>🎾 Tennis</a><a>🏐 Volleyball</a><a>🏏 Cricket</a></aside>
+<main>
+<div class="wcs"><div class="wc w1"><i>👛</i><div><small>Play Wallet</small><b id="cw1">0</b><em>Demo credits for betting &amp; games</em></div></div>
+<div class="wc w2"><i>⬇️</i><div><small>Winnings</small><b id="cw2">0</b><em>Demo profit won so far (no cash value)</em></div></div>
+<div class="wc w3"><i>🎁</i><div><small>Bonus</small><b id="cw3">0</b><em>Demo bonuses claimed (in Play Wallet)</em></div></div></div>
+<div class="tabs"><span class="on" data-v="pre" onclick="tab('pre')">Prematch</span><span data-v="live" onclick="tab('live')">Live <span class="badge" id="lcnt">0</span></span><span data-v="games" onclick="tab('games')">Games</span></div>
+<div class="view on" id="v-pre">
+<div class="banner"><h2>Over <em>2000+</em> demo markets</h2><p>Build a slip, place a simulated bet, see how it plays out. Virtual credits only.</p><button class="btn" onclick="bonus(500)">Claim 500 demo credits</button></div>
+<h4 style="margin:6px 0">● LIVE NOW (simulated)</h4><div class="live" id="live"></div>
+<div class="chips" id="dates"></div><div id="fix"></div></div>
+<div class="view" id="v-live"><div class="lg">● All live matches (simulated, updates every few seconds)</div><div id="liveList"></div></div>
+<div class="view" id="v-games">
+<div class="tiles" id="gtiles"><div class="tile" data-g="aviator" style="background:linear-gradient(135deg,#7a1230,#c2284d)" onclick="pickGame('aviator')"><div><i>✈️</i>Aviator Demo</div></div><div class="tile" data-g="astro" style="background:linear-gradient(135deg,#3b1d6e,#8a52c8)" onclick="pickGame('astro')"><div><i>🧑‍🚀</i>Astro Crash</div></div><div class="tile" data-g="rush" style="background:linear-gradient(135deg,#6e4a12,#d18a21)" onclick="pickGame('rush')"><div><i>🚀</i>Rocket Rush</div></div><div class="tile" data-g="comet" style="background:linear-gradient(135deg,#12476e,#2b9fd1)" onclick="pickGame('comet')"><div><i>☄️</i>Comet Crash</div></div><div class="tile" data-g="k80" style="background:linear-gradient(135deg,#0f5a3a,#1fa86a)" onclick="pickGame('k80')"><div><i>🎱</i>Keno 80</div></div><div class="tile" data-g="k40" style="background:linear-gradient(135deg,#5a1f4a,#b0489a)" onclick="pickGame('k40')"><div><i>🎟️</i>Mini Keno</div></div><div class="tile" style="background:linear-gradient(135deg,#17435f,#2b7fb0)" onclick="t('Dice is in the games demo file')"><div><i>🎲</i>Dice</div></div></div>
+<div class="av" id="pcrash"><div class="cv"><div style="display:flex;justify-content:space-between;padding:2px 6px"><b id="gname"></b><small id="gsub" style="color:var(--m)"></small></div><div class="hist" id="hist"></div><canvas id="cv" width="760" height="340"></canvas></div>
+<div class="ctl"><label>Bet (demo credits, max 300,000)</label><input class="inp" id="abet" type="number" min="1" max="300000" value="10">
+<label>Auto cash-out at (x)</label><input class="inp" id="aauto" type="number" min="1.1" step="0.1" value="2">
+<button class="btn big" id="abtn" onclick="avMain()">Place demo bet</button>
+<p class="note">Simulated round with random crash points. Virtual credits only, no real money.</p></div></div>
+<div class="av" id="pkeno" style="display:none"><div class="cv"><div style="display:flex;justify-content:space-between;padding:2px 6px"><b id="kname"></b><small id="kcount" style="color:var(--m)"></small></div><div class="kg" id="kgrid"></div><div class="kp" id="kpay"></div></div>
+<div class="ctl"><label>Bet (demo credits)</label><input class="inp" id="kbet" type="number" min="1" max="500" value="10"><div class="qa"><button onclick="kquick()">Quick pick</button><button onclick="kclear()">Clear</button></div>
+<button class="btn big" onclick="kplay()">Play demo keno</button><p class="note" id="khits">Hits: 0</p><p class="note">Simulated draws. Payouts are calculated from the real odds (92% return on smaller picks, lower on big ones; max 5,000x). Virtual credits only, no real money.</p></div></div>
+</div>
+</main>
+<div class="slipcol"><h3>Bet Slip <span class="badge" id="cnt">0</span></h3><div id="slip"></div>
+<p class="note">Simulated bets settle instantly with a random result based on the odds. Demo credits have no cash value and cannot be deposited, bought or withdrawn.</p></div></div>
+<div class="mo" id="mo" onclick="if(event.target===this)cclose()"><div class="mb"><h3><span>Demo Cashier</span><button onclick="cclose()">✕</button></h3>
+<div class="sim">SIMULATION ONLY. No real money moves. Do not enter real card, phone or bank details. Demo credits have no cash value.</div>
+<div class="ct"><button id="tdep" onclick="cash('dep')">Deposit</button><button id="twd" onclick="cash('wd')">Withdraw</button><button id="thx" onclick="cash('hx')">History</button></div>
+<div id="cbody"></div></div></div>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);let bal=+localStorage.fb_bal||1000,wn=+localStorage.fb_wn||0,bn=+localStorage.fb_bn||0,sel=[],stake=10;
+const L=[['Northland Premier',[['Brentford City','Newhaven',2.05,3.95,3.69],['Leeds Rovers','Fulbridge',1.94,3.64,4.42],['Bourne Athletic','Coventon',1.46,5.3,7.18],['Manchester Union','Hullport',1.25,7.59,13],['Liverton','Tottingham',1.96,3.9,3.3]]],
+['Iberia Division',[['Real Sorano','Atletic Norte',1.8,3.5,4.6],['Valdoro FC','Sevilla Sur',2.4,3.2,2.9],['Barcelon','Villareal',1.55,4.4,5.6]]],
+['Rhine League',[['Bayern Rhein','Dortal 09',1.3,5.9,9.2],['Leipzen','Stuttwald',2.2,3.5,3.1],['Koln Town','Frankburg',2.6,3.3,2.5]]],
+['Azzurri Serie',[['Juvena','Napolis',2.1,3.3,3.5],['Milano Reds','Romano',1.9,3.6,4.0],['Torino Bulls','Atalanta B.',2.7,3.2,2.6]]],
+['Ligue Nord',[['Paris Royal','Marsay',1.5,4.3,6.0],['Lyonne','Nicetown',2.0,3.4,3.7]]],
+['Ethio Premier',[['Fasil Kenema','Saint George',2.9,3.0,2.5],['Bahir Dar Kenema','Hadiya H.',1.85,3.2,4.7],['Sidama Bunna','Welaitta Dicha',2.3,2.9,3.3]]]];
+const LV=[['Japan J1','Avispa F.','Shimizu S.',0,0,35,3.02,2.46,3.33],['Japan J1','Kashima','Tokyo Verde',0,0,6,1.74,3.64,5.3],['Japan J1','Mito Hills','FC Tokyo E.',0,0,44,7.07,2.86,1.82],['Japan J1','Nagoya G.','Sanfre Hiro',0,4,70,15,9,1.12],
+['Demo Cup','Aldo United','Borgo FC',1,1,58,3.1,2.3,3.4],['Demo Cup','Cesar Town','Dalmar',2,0,77,1.2,5.5,12],['Brazil B','Santos Mar','Flamengo S.',0,1,23,4.1,3.3,1.9],['Ethio Premier','Mekelle 70','Arba Minch',1,0,63,1.6,3.4,5.5]];
+const fmt=n=>n.toLocaleString(undefined,{maximumFractionDigits:2});
+function t(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>e.style.display='none',2200)}
+function save(){localStorage.fb_bal=bal;localStorage.fb_wn=wn;localStorage.fb_bn=bn;$('#bal').textContent=fmt(bal);const a=$('#cw1');if(a){a.textContent=fmt(bal);$('#cw2').textContent=fmt(wn);$('#cw3').textContent=fmt(bn)}}
+function bonus(n){bn+=n;bal+=n;save();t('+'+fmt(n)+' demo bonus credits')}function add(n){bal+=n;save();t('+'+fmt(n)+' demo credits')}
+function tab(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('.tabs>span').forEach(x=>x.classList.toggle('on',x.dataset.v===v));if(v==='games')avDraw()}
+$('#lgs').innerHTML=L.map(l=>`<a onclick="tab('pre')">🏳️ ${l[0]}</a>`).join('');
+$('#dates').innerHTML=['Today','Tomorrow','Mon','Tue','Wed'].map((d,i)=>`<span class="chip ${i?'':'on'}">${d}</span>`).join('');
+const ob=(id,mid,name,k,o)=>o?`<button class="odd" data-id="${id}" onclick="pick('${id}','${mid}','${name}','${k}',${o})"><small>${k}</small>${o.toFixed(2)}</button>`:`<div class="odd">🔒</div>`;
+function drawFix(){$('#fix').innerHTML=L.map((l,li)=>`<div class="lg">${l[0]} [${l[1].length}]</div>`+l[1].map((m,mi)=>{const n=m[0]+' vs '+m[1];return `<div class="row"><div class="d">19/12<br>${12+li+mi}:00</div><div>${n}</div>`+[['1',m[2]],['X',m[3]],['2',m[4]]].map(([k,o])=>ob(`P${li}-${mi}-${k}`,`P${li}-${mi}`,n,k,o)).join('')+`</div>`}).join('')).join('')}
+function drawLive(){const act=LV.filter(m=>m[5]<90);$('#lcnt').textContent=act.length;
+ $('#live').innerHTML=LV.slice(0,4).map((m,i)=>liveCard(m,i)).join('');
+ $('#liveList').innerHTML=LV.map((m,i)=>{const n=m[1]+' vs '+m[2],o=m[5]<90;return `<div class="row"><div class="d">${m[0]}<br><span class="min">${o?m[5]+"'":'FT'}</span></div><div>${n} <span class="sc">${m[3]}-${m[4]}</span></div>`+[['1',m[6]],['X',m[7]],['2',m[8]]].map(([k,x])=>ob(`LV${i}-${k}`,`LV${i}`,n,k,o?x:0)).join('')+`</div>`}).join('');mark()}
+function liveCard(m,i){const n=m[1]+' vs '+m[2],o=m[5]<90;return `<div class="lc"><small>${m[0]}<span class="tm">${o?m[5]+"'":'FT'}</span></small><b>${m[1]} <span class="sc">${m[3]}-${m[4]}</span> ${m[2]}</b><div style="display:flex;gap:6px">${[['1',m[6]],['X',m[7]],['2',m[8]]].map(([k,x])=>ob(`LC${i}-${k}`,`LV${i}`,n,k,o?x:0).replace('class="odd"','class="odd" style="flex:1"')).join('')}</div></div>`}
+function tick(){LV.forEach(m=>{if(m[5]>=90)return;m[5]+=1;if(Math.random()<.07){Math.random()<.5?m[3]++:m[4]++;m[6]=+(1+Math.random()*8).toFixed(2);m[7]=+(2+Math.random()*6).toFixed(2);m[8]=+(1+Math.random()*8).toFixed(2)}
+ [6,7,8].forEach(k=>m[k]=Math.max(1.05,+(m[k]+(Math.random()-.5)*.1).toFixed(2)))});if(LV.every(m=>m[5]>=90))LV.forEach(m=>{m[5]=Math.floor(Math.random()*50)});drawLive()}
+function pick(id,mid,name,k,o){id=id.replace(/^LC/,'LV');const i=sel.findIndex(s=>s.id===id);if(i>=0)sel.splice(i,1);else{sel=sel.filter(s=>s.mid!==mid);sel.push({id,mid,name,k,o})}draw()}
+function rm(id){sel=sel.filter(s=>s.id!==id);draw()}
+function mark(){document.querySelectorAll('.odd[data-id]').forEach(b=>b.classList.toggle('on',sel.some(s=>s.id===b.dataset.id.replace(/^LC/,'LV'))))}
+function draw(){mark();$('#cnt').textContent=sel.length;const tot=sel.reduce((a,s)=>a*s.o,1);
+ $('#slip').innerHTML=sel.length?sel.map(s=>`<div class="sel"><button onclick="rm('${s.id}')">✕</button><b>${s.o.toFixed(2)}</b>${s.name}<br><small style="color:var(--m)">Pick: ${s.k}</small></div>`).join('')+
+ `<label class="note">Stake (demo credits)</label><input class="inp" id="st" type="number" min="1" value="${stake}" oninput="stake=+this.value;upd()">
+ <div class="sum">Total odds<b>${tot.toFixed(2)}</b></div><div class="sum">Potential win<b id="pw"></b></div><button class="btn" style="width:100%" id="pb" onclick="place()">Place demo bet</button>`
+ :'<div class="empty">Click on odds to add selections to your bet slip.<br><small>Maximum 30 selections</small></div>';upd()}
+function upd(){const tot=sel.reduce((a,s)=>a*s.o,1),pw=$('#pw');if(pw)pw.textContent=fmt(stake*tot);const b=$('#pb');if(b)b.disabled=!(stake>0&&stake<=bal)}
+function place(){if(!(stake>0))return t('Enter a valid stake');if(stake>bal)return t('Not enough demo credits');
+ const tot=sel.reduce((a,s)=>a*s.o,1);bal-=stake;save();const win=sel.every(s=>Math.random()<0.92/s.o);
+ setTimeout(()=>{if(win){bal+=stake*tot;wn+=stake*tot-stake;save();t('Won! +'+fmt(stake*tot-stake)+' demo credits')}else t('Lost. -'+fmt(stake)+' demo credits')},900);t('Bet placed, settling...');sel=[];draw()}
+/* ---- Aviator demo (simulated) ---- */
+const cv=$('#cv'),cx=cv.getContext('2d');let av={s:'idle',m:1,cp:1,bet:0,t0:0,cashed:false,hist:[],raf:0,auto:2,sp:6,g:null};
+const CG={aviator:{n:'Aviator Demo',e:'✈️',c:'#3b82f6',sp:6,edge:96,cr:'Flew away!',sub:'Classic pace'},astro:{n:'Astro Crash',e:'🧑‍🚀',c:'#a855f7',sp:7.5,edge:96,cr:'Lost in space!',sub:'Slow float, big multipliers'},rush:{n:'Rocket Rush',e:'🚀',c:'#f59e0b',sp:3.5,edge:94,cr:'Rocket exploded!',sub:'Fast rounds'},comet:{n:'Comet Crash',e:'☄️',c:'#22d3ee',sp:5,edge:97,cr:'Burned up!',sub:'Lower risk'}};const hists={};av.g=CG.aviator;av.hist=hists.aviator=[];
+function avDraw(el=0){const W=cv.width,H=cv.height,pad=34;cx.clearRect(0,0,W,H);cx.fillStyle='#0a111d';cx.fillRect(0,0,W,H);
+ const xm=Math.max(8,el),ym=Math.max(2,av.m*1.1);const X=s=>pad+(s/xm)*(W-pad*2),Y=m=>H-pad-((m-1)/(ym-1))*(H-pad*2);
+ cx.strokeStyle='#223452';cx.lineWidth=1;cx.beginPath();cx.moveTo(pad,pad);cx.lineTo(pad,H-pad);cx.lineTo(W-pad,H-pad);cx.stroke();
+ let hx=X(0),hy=Y(1);if(av.s!=='idle'){cx.beginPath();cx.moveTo(X(0),Y(1));for(let s=0;s<=el;s+=.05){const m=Math.exp(s/av.sp);cx.lineTo(X(s),Y(Math.min(m,av.m)))}hx=cx.currentX||X(el);hy=Y(av.m);
+  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,av.g.c+'59');g.addColorStop(1,av.g.c+'00');
+  cx.lineTo(X(el),H-pad);cx.lineTo(X(0),H-pad);cx.fillStyle=g;cx.fill();
+  cx.beginPath();cx.moveTo(X(0),Y(1));for(let s=0;s<=el;s+=.05)cx.lineTo(X(s),Y(Math.min(Math.exp(s/av.sp),av.m)));cx.strokeStyle=av.s==='crashed'?'#ff5252':av.g.c;cx.lineWidth=4;cx.stroke();hx=X(el);}
+ cx.font='34px sans-serif';if(av.s!=='crashed')cx.fillText(av.g.e,Math.min(hx,W-60),Math.max(hy,40));
+ cx.textAlign='center';cx.font='800 64px sans-serif';cx.fillStyle=av.s==='crashed'?'#ff5252':'#fff';cx.fillText(av.m.toFixed(2)+'x',W/2,H/2+10);
+ cx.font='600 16px sans-serif';cx.fillStyle='#8296ab';cx.fillText(av.s==='crashed'?'Flew away!':av.s==='fly'?(av.cashed?'Cashed out':'In flight'):'Place a demo bet to launch',W/2,H/2+40);cx.textAlign='left'}
+function avHist(){$('#hist').innerHTML=av.hist.slice(-14).map(x=>`<span class="${x>=2?'hi':'lo'}">${x.toFixed(2)}x</span>`).join('')||'<span class="lo">No rounds yet</span>'}
+function avMain(){if(av.s==='fly'){if(!av.cashed)avCash();return}
+ const b=+$('#abet').value,a=+$('#aauto').value;if(!(b>0)||b>300000)return t('Bet must be 1 to 300,000');if(b>bal)return t('Not enough demo credits');
+ bal-=b;save();av.bet=b;av.auto=a>=1.1?a:0;av.cp=Math.min(200,Math.max(1,Math.floor(av.g.edge/(1-Math.random()))/100));av.cashed=false;av.m=1;av.s='fly';av.t0=performance.now();$('#abtn').textContent='Cash out';$('#abtn').classList.add('cash');av.raf=requestAnimationFrame(avLoop)}
+function avCash(){av.cashed=true;const w=av.bet*av.m;bal+=w;wn+=Math.max(0,w-av.bet);save();t('Cashed out at '+av.m.toFixed(2)+'x  +'+fmt(w-av.bet)+' demo credits');$('#abtn').textContent='Round running...';$('#abtn').disabled=true}
+function avLoop(now){const el=(now-av.t0)/1000;av.m=Math.exp(el/av.sp);
+ if(av.auto&&!av.cashed&&av.m>=av.auto){av.m=av.auto;avCash()}
+ if(av.m>=av.cp){av.m=av.cp;av.s='crashed';av.hist.push(av.cp);avDraw(Math.log(av.cp)*av.sp);avHist();if(!av.cashed)t('Crashed at '+av.cp.toFixed(2)+'x. -'+fmt(av.bet)+' demo credits');
+  setTimeout(()=>{av.s='idle';av.m=1;$('#abtn').disabled=false;$('#abtn').textContent='Place demo bet';$('#abtn').classList.remove('cash');avDraw()},1800);return}
+ avDraw(el);av.raf=requestAnimationFrame(avLoop)}
+
+/* ---- Simulated cashier (demo credits only) ---- */
+const MTH=[['Demo Card','Instant','Test card 0000 0000 0000 0000'],['Demo Mobile Money','Usually 1 min','Account 0900 000 000'],['Demo Bank Transfer','Simulated 3 sec','Account 0000 0000 0000'],['Demo Voucher','Instant','Code DEMO-0000']];let cref=1000+Math.floor(Math.random()*9000);
+let ctx=JSON.parse(localStorage.fb_tx||'[]'),cm=0,cmode='dep',camt=100;
+const csave=()=>localStorage.fb_tx=JSON.stringify(ctx.slice(0,40));
+function cash(m){cmode=m;$('#mo').classList.add('on');['dep','wd','hx'].forEach(k=>$('#t'+k).classList.toggle('on',k===m));crender()}
+function cclose(){$('#mo').classList.remove('on')}
+function crender(){const b=$('#cbody');
+ if(cmode==='hx'){b.innerHTML=ctx.length?ctx.map(x=>`<div class="hx"><span>${x.type==='dep'?'Deposit':'Withdrawal'} · ${x.m}<br><small style="color:var(--m)">${new Date(x.t).toLocaleString()}</small></span><span style="text-align:right">${x.type==='dep'?'+':'-'}${fmt(x.a)}<br><small class="st-${x.s[0]}">${x.s}</small></span></div>`).join(''):'<p class="note">No simulated transactions yet.</p>';return}
+ b.innerHTML=`<p class="note" style="margin:0 0 6px">${cmode==='dep'?'Choose a simulated method':'Choose a simulated payout method'}</p><div class="mth">${MTH.map((x,i)=>`<button class="${i===cm?'on':''}" onclick="cm=${i};crender()">${x[0]}<small>${x[1]}</small></button>`).join('')}</div>
+ ${cmode==='dep'?`<div class="sim" style="margin-bottom:10px"><b>FAKE details, for show only. Do not send real money.</b><br>Pay to: <b>${MTH[cm][2]}</b> (fictional)<br>Name: DEMO ACCOUNT · Reference: DEMO-${cref}</div>`:''}<label class="note">Amount (demo credits, ${cmode==='dep'?'10 to 10,000':'min 10, max your balance'})</label><input class="inp" id="camt" type="number" value="${camt}" oninput="camt=+this.value">
+ <div class="qa">${[50,100,250,500,1000,5000].map(v=>`<button onclick="camt=${v};crender()">${v}</button>`).join('')}</div>
+ <button class="btn" style="width:100%" onclick="csub()">${cmode==='dep'?'Simulate deposit':'Simulate withdrawal'}</button><p class="note">Balance: ${fmt(bal)} demo credits</p>`}
+function csub(){const a=+$('#camt').value;if(!(a>=10))return t('Minimum is 10 demo credits');
+ if(cmode==='dep'&&a>10000)return t('Maximum is 10,000 demo credits');if(cmode==='wd'&&a>bal)return t('Not enough demo credits');
+ const x={type:cmode,m:MTH[cm][0],a,s:'pending',t:Date.now()};ctx.unshift(x);if(cmode==='wd'){bal-=a;save()}csave();cref=1000+Math.floor(Math.random()*9000);
+ t('Pending... (simulated)');cmode='hx';cash('hx');
+ setTimeout(()=>{const fail=Math.random()<.1;x.s=fail?'failed':'completed';
+  if(x.type==='dep'&&!fail){bal+=a;save()}if(x.type==='wd'&&fail){bal+=a;save()}
+  csave();t(`Simulated ${x.type==='dep'?'deposit':'withdrawal'} ${x.s}${fail&&x.type==='wd'?' (demo credits returned)':''}`);if($('#mo').classList.contains('on')&&cmode==='hx')crender()},x.m==='Demo Bank Transfer'?3000:2000)}
+
+function setCrash(k){if(av.s!=='idle')return t('Wait for the round to end');av.g=CG[k];av.sp=av.g.sp;av.hist=hists[k]=hists[k]||[];$('#gname').textContent=av.g.n;$('#gsub').textContent=av.g.sub+' · simulated';$('#abtn').textContent='Place demo bet';avHist();avDraw()}
+/* ---- Keno (simulated, payouts computed from the odds, capped at 5000x) ---- */
+const KC={k80:{n:'Keno 80',N:80,D:20,M:10},k40:{n:'Mini Keno',N:40,D:10,M:6}};let kc=KC.k80,kp=new Set(),kbusy=false;
+const Cb=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
+function kpay(n){const N=kc.N,D=kc.D,P=k=>Cb(n,k)*Cb(N-n,D-k)/Cb(N,D),lo=n===1?1:Math.floor(n/2)+1,W=n-lo+1,o={};for(let k=lo;k<=n;k++)o[k]=Math.min(5000,+(0.92/W/P(k)).toFixed(2));return o}
+function kdraw(){$('#kgrid').innerHTML=Array.from({length:kc.N},(_,i)=>`<button class="kc ${kp.has(i+1)?'on':''}" data-n="${i+1}" onclick="kpick(${i+1})">${i+1}</button>`).join('');const n=kp.size;
+ $('#kpay').innerHTML=n?Object.entries(kpay(n)).map(([k,v])=>`<span>${k} hits <b>${v}x</b></span>`).join(''):'Pick numbers to see payouts';$('#kcount').textContent=n+'/'+kc.M+' picked'}
+function kpick(n){if(kbusy)return;if(kp.has(n))kp.delete(n);else if(kp.size<kc.M)kp.add(n);else t('Max '+kc.M+' numbers');kdraw()}
+function kquick(){if(kbusy)return;kp=new Set();while(kp.size<Math.min(5,kc.M))kp.add(1+Math.floor(Math.random()*kc.N));kdraw()}
+function kclear(){if(kbusy)return;kp=new Set();$('#khits').textContent='Hits: 0';kdraw()}
+function kplay(){if(kbusy)return;const b=+$('#kbet').value;if(!kp.size)return t('Pick at least 1 number');if(!(b>0)||b>500)return t('Bet must be 1 to 500');if(b>bal)return t('Not enough demo credits');
+ bal-=b;save();kbusy=true;const pool=Array.from({length:kc.N},(_,i)=>i+1);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ const drawn=pool.slice(0,kc.D);let i=0,hits=0;document.querySelectorAll('.kc').forEach(x=>x.classList.remove('hit','miss'));
+ const iv=setInterval(()=>{const n=drawn[i++],el=document.querySelector(`.kc[data-n="${n}"]`);if(kp.has(n)){hits++;el.classList.add('hit')}else el.classList.add('miss');$('#khits').textContent='Hits: '+hits;
+  if(i>=drawn.length){clearInterval(iv);const m=kpay(kp.size)[hits]||0,w=+(b*m).toFixed(2);if(w>0){bal+=w;if(w>b)wn+=w-b;save();t(`${hits} hits! ${m}x, ${w>=b?'+':''}${fmt(w-b)} demo credits`)}else t(`${hits} hits. Lost ${fmt(b)} demo credits`);kbusy=false}},110)}
+function pickGame(g){document.querySelectorAll('#gtiles .tile').forEach(x=>x.classList.toggle('sel',x.dataset.g===g));
+ if(CG[g]){$('#pcrash').style.display='';$('#pkeno').style.display='none';setCrash(g)}else{if(kbusy)return;$('#pcrash').style.display='none';$('#pkeno').style.display='';kc=KC[g];kp=new Set();$('#kname').textContent=kc.n+': pick up to '+kc.M+', '+kc.D+' of '+kc.N+' drawn';$('#kgrid').style.gridTemplateColumns=`repeat(${g==='k80'?10:8},1fr)`;$('#khits').textContent='Hits: 0';kdraw()}}
+drawFix();drawLive();pickGame('aviator');setInterval(tick,3000);
+save();draw();
+</script></body></html>
